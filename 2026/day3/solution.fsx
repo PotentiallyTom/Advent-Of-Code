@@ -31,13 +31,6 @@ let IsThisEdgeTopRightMostOfSquare (points : (int * int) Set) (edge : (int * int
 
     points.Contains (x1 + yDiff, y1 - xDiff) && points.Contains (x2 + yDiff, y2 - xDiff)
 
-let (*) (s1 : 'a seq) (s2 : 'b seq) : ('a * 'b) seq = 
-    seq {
-        for a in s1 do 
-            for b in s2 do 
-                yield a,b
-    }
-
 let Part1 (gridSize : int * int) (input : (int * int) Set) : int = 
     input
     |> Set.toSeq
@@ -46,7 +39,7 @@ let Part1 (gridSize : int * int) (input : (int * int) Set) : int =
 
 let Part2 (gridSize : int * int) (input : (int * int) Set) : int = 
     let diagonalSum = 
-        input * input 
+        Seq.allPairs input input 
         |> Seq.where (fun ((x1, y1), (x2, y2)) -> y1 > y2 && x1 > x2)  // prevents quad-counting each square 
         |> Seq.where (IsThisEdgeTopRightMostOfSquare input)
         |> Seq.length
