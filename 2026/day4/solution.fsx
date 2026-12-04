@@ -36,9 +36,12 @@ let GetPeriod (barcode : string) : int =
 let Part1 (input : string array) : int =
     input |> Array.sumBy GetPeriod
 
-let Part2 (input : string array) : int = 0
+let Part2 (input : string array) : int = 
+    input
+    |> String.concat ""
+    |> GetPeriod
 
 let Input = GetInput "input"
 
 Part1 Input |> printfn "Part 1: %i"
-// Part2 Input |> printfn "Part 2: %i"
+Part2 Input |> printfn "Part 2: %i"
