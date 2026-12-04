@@ -14,16 +14,11 @@ let AreSameOrQuestion (values : char seq) : bool =
 
 let TryPeriod (barcode : string) (length : int) : bool = 
     if length = barcode.Length then true else
-
     let GenerateOffset : int -> char seq = OffsetView barcode length
-    seq {0..length}  
-    |> Seq.map GenerateOffset
-    |> Seq.map AreSameOrQuestion
-    |> Seq.forall id
+    seq {0..length} |> Seq.forall (GenerateOffset >> AreSameOrQuestion)
 
 let GetPeriod (barcode : string) : int = 
-    seq {1..barcode.Length} 
-    |> Seq.find (TryPeriod barcode)
+    seq {1..barcode.Length} |> Seq.find (TryPeriod barcode)
 
 let Part1 (input : string array) : int =
     input |> Array.sumBy GetPeriod
