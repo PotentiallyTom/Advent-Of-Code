@@ -7,12 +7,10 @@ let OffsetView (barcode : string) (period : int) (offset : int): char seq =
     seq { for i in offset .. period .. barcode.Length - 1 -> barcode[i] }
 
 let AreSameOrQuestion (values : char seq) : bool = 
-    let distinct = 
-        values 
-        |> Seq.where (fun c -> c <> '?')
-        |> Seq.distinct
-        |> Seq.length
-    distinct <= 1
+    values 
+    |> Seq.where (fun c -> c <> '?')
+    |> Seq.pairwise
+    |> Seq.forall (fun (a,b) -> a = b)
 
 let TryPeriod (barcode : string) (length : int) : bool = 
     if length = barcode.Length then true else
